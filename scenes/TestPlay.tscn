@@ -1,0 +1,49 @@
+[gd_scene load_steps=2 format=3 uid="uid://btestplay00001"]
+
+[ext_resource type="Script" path="res://scripts/TestPlay.gd" id="1_testplay"]
+
+[node name="TestPlay" type="Node2D"]
+script = ExtResource("1_testplay")
+
+[node name="ContentRoot" type="Node2D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="HUD" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StatusBar" type="ColorRect" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 36.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="StatusLabel" type="Label" parent="UI/HUD"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 1100.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Carregando cena de teste..."
+
+[node name="BackButton" type="Button" parent="UI/HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 4.0
+offset_right = -8.0
+offset_bottom = 32.0
+grow_horizontal = 0
+text = "← Voltar (ESC)"

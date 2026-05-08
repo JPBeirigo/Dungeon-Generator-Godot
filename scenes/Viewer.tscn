@@ -1,0 +1,248 @@
+[gd_scene load_steps=8 format=3 uid="uid://c8n5x2b7k9m3v"]
+
+[ext_resource type="Script" path="res://scripts/Viewer.gd" id="1_viewer"]
+[ext_resource type="Script" path="res://scripts/DungeonRenderer.gd" id="2_renderer"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_left"]
+bg_color = Color(0.1, 0.12, 0.15, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.35, 0.4, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_right"]
+bg_color = Color(0.08, 0.10, 0.13, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.30, 0.38, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_open"]
+bg_color = Color(0.2, 0.45, 0.75, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_back"]
+bg_color = Color(0.4, 0.25, 0.15, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_sec"]
+bg_color = Color(0.2, 0.25, 0.32, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Viewer" type="Node2D"]
+script = ExtResource("1_viewer")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.16, 0.14, 0.12, 1)
+
+[node name="WorldRoot" type="Node2D" parent="."]
+
+[node name="Renderer" type="Node2D" parent="WorldRoot"]
+script = ExtResource("2_renderer")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Title" type="Label" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+text = "Visualizador de Dungeons Importadas  —  TCC UNAERP 2025"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="ControlPanel" type="Panel" parent="UI"]
+custom_minimum_size = Vector2(240, 0)
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 52.0
+offset_right = 250.0
+offset_bottom = -10.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_left")
+
+[node name="VBox" type="VBoxContainer" parent="UI/ControlPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+theme_override_constants/separation = 8
+
+[node name="SectionLabel" type="Label" parent="UI/ControlPanel/VBox"]
+theme_override_colors/font_color = Color(0.75, 0.82, 0.90, 1)
+theme_override_font_sizes/font_size = 13
+text = "ARQUIVO"
+
+[node name="OpenButton" type="Button" parent="UI/ControlPanel/VBox"]
+custom_minimum_size = Vector2(0, 38)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_open")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_open")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_open")
+text = "📂  Abrir arquivo…"
+
+[node name="BuildSceneButton" type="Button" parent="UI/ControlPanel/VBox"]
+custom_minimum_size = Vector2(0, 34)
+theme_override_colors/font_color = Color(0.85, 1, 0.85, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_sec")
+disabled = true
+text = "🛠  Gerar cena Godot (.tscn)"
+
+[node name="TestMapButton" type="Button" parent="UI/ControlPanel/VBox"]
+custom_minimum_size = Vector2(0, 34)
+theme_override_colors/font_color = Color(1, 0.92, 0.6, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_sec")
+disabled = true
+text = "🎮  Testar mapa"
+
+[node name="Separator" type="HSeparator" parent="UI/ControlPanel/VBox"]
+
+[node name="SectionLabel2" type="Label" parent="UI/ControlPanel/VBox"]
+theme_override_colors/font_color = Color(0.75, 0.82, 0.90, 1)
+theme_override_font_sizes/font_size = 13
+text = "VISUALIZAÇÃO"
+
+[node name="GraphToggle" type="CheckBox" parent="UI/ControlPanel/VBox"]
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 12
+button_pressed = true
+text = "Mostrar grafo"
+
+[node name="TemplateLabelToggle" type="CheckBox" parent="UI/ControlPanel/VBox"]
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Mostrar ID do template"
+
+[node name="RecenterButton" type="Button" parent="UI/ControlPanel/VBox"]
+custom_minimum_size = Vector2(0, 30)
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_sec")
+text = "Recentralizar mapa"
+
+[node name="Spacer" type="Control" parent="UI/ControlPanel/VBox"]
+size_flags_vertical = 3
+
+[node name="BackButton" type="Button" parent="UI/ControlPanel/VBox"]
+custom_minimum_size = Vector2(0, 34)
+theme_override_colors/font_color = Color(1, 0.9, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_back")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_back")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_back")
+text = "← Voltar ao gerador"
+
+[node name="HintLabel" type="Label" parent="UI/ControlPanel/VBox"]
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 10
+text = "Scroll: zoom
+Direito / meio: arrastar"
+autowrap_mode = 3
+
+[node name="InfoPanel" type="Panel" parent="UI"]
+custom_minimum_size = Vector2(290, 0)
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = 52.0
+offset_right = -10.0
+offset_bottom = -10.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_right")
+
+[node name="VBox" type="VBoxContainer" parent="UI/InfoPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+
+[node name="InfoText" type="RichTextLabel" parent="UI/InfoPanel/VBox"]
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Nenhum arquivo carregado.
+
+Clique em [b]Abrir arquivo…[/b] para importar uma dungeon exportada."
+fit_content = false
+scroll_active = true
+
+[node name="StatusLabel" type="Label" parent="UI"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 260.0
+offset_top = -32.0
+offset_right = -310.0
+offset_bottom = -10.0
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 12
+text = "Pronto."
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="OpenDialog" type="FileDialog" parent="UI"]
+title = "Abrir dungeon exportada"
+initial_position = 2
+size = Vector2i(700, 500)
+ok_button_text = "Abrir"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.json ; Dungeon JSON", "*.tres ; Godot Resource")
+use_native_dialog = true
+
+[node name="SaveSceneDialog" type="FileDialog" parent="UI"]
+title = "Salvar cena Godot"
+initial_position = 2
+size = Vector2i(700, 500)
+ok_button_text = "Salvar"
+file_mode = 4
+access = 2
+filters = PackedStringArray("*.tscn ; Godot Scene")
+use_native_dialog = true

@@ -1,0 +1,501 @@
+[gd_scene format=3 uid="uid://gl8qwwx7dism"]
+
+[ext_resource type="Script" uid="uid://hnx73cg3ail3" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://b22o3cowaw6b" path="res://scripts/DungeonRenderer.gd" id="2_renderer"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.1, 0.12, 0.15, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.35, 0.4, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lineedit"]
+bg_color = Color(0.15, 0.17, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.4, 0.45, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.2, 0.45, 0.75, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.65, 0.95, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.3, 0.55, 0.85, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.75, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_sec"]
+bg_color = Color(0.25, 0.28, 0.33, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.45, 0.5, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_sec_hover"]
+bg_color = Color(0.32, 0.36, 0.42, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.55, 0.6, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_metrics"]
+bg_color = Color(0.08, 0.1, 0.13, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.25, 0.3, 0.38, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_copy"]
+bg_color = Color(0.2, 0.4, 0.28, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.6, 0.45, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Main" type="Node2D" unique_id=1991572590]
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="." unique_id=237991355]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.16, 0.14, 0.12, 1)
+
+[node name="WorldRoot" type="Node2D" parent="." unique_id=716727954]
+
+[node name="Renderer" type="Node2D" parent="WorldRoot" unique_id=2081296430]
+script = ExtResource("2_renderer")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=898505499]
+
+[node name="Title" type="Label" parent="UI" unique_id=2094830911]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 260.0
+offset_top = 8.0
+offset_right = -280.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Gerador Procedural Híbrido de Dungeons  "
+horizontal_alignment = 1
+
+[node name="Legend" type="RichTextLabel" parent="UI" unique_id=497804357]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 260.0
+offset_top = 34.0
+offset_right = -280.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "[center][color=#f04040]●[/color] inimigo    [color=#ffd833]◆[/color] tesouro    [color=#4de0b8]▲[/color] item    [color=#c040cc]✕[/color] armadilha    [color=#33cc4d]■[/color] entrada    [color=#cc3333]■[/color] saída    [color=#cc8c33]■[/color] porta[/center]"
+fit_content = true
+scroll_active = false
+
+[node name="StatusLabel" type="Label" parent="UI" unique_id=1503313255]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 260.0
+offset_top = -32.0
+offset_right = -280.0
+offset_bottom = -8.0
+theme_override_colors/font_color = Color(1, 0.82, 0.3, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="ControlPanel" type="Panel" parent="UI" unique_id=49463697]
+custom_minimum_size = Vector2(250, 0)
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 258.0
+offset_bottom = -8.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="UI/ControlPanel" unique_id=2026382209]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+theme_override_constants/separation = 8
+
+[node name="PanelTitle" type="Label" parent="UI/ControlPanel/VBox" unique_id=1118437663]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "PARÂMETROS DE GERAÇÃO"
+horizontal_alignment = 1
+
+[node name="HSep1" type="HSeparator" parent="UI/ControlPanel/VBox" unique_id=1755567246]
+layout_mode = 2
+
+[node name="SeedRow" type="VBoxContainer" parent="UI/ControlPanel/VBox" unique_id=1612087302]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SeedLabel" type="Label" parent="UI/ControlPanel/VBox/SeedRow" unique_id=319533889]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "Seed (aleatória se estiver vazio)"
+
+[node name="SeedInput" type="LineEdit" parent="UI/ControlPanel/VBox/SeedRow" unique_id=1621445028]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_lineedit")
+placeholder_text = "ex: 12345"
+
+[node name="MapWidthRow" type="VBoxContainer" parent="UI/ControlPanel/VBox" unique_id=872280998]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MapWidthHeader" type="HBoxContainer" parent="UI/ControlPanel/VBox/MapWidthRow" unique_id=1171720373]
+layout_mode = 2
+
+[node name="MapWidthLabel" type="Label" parent="UI/ControlPanel/VBox/MapWidthRow/MapWidthHeader" unique_id=1469708234]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "Largura do Mapa"
+
+[node name="MapWidthValue" type="Label" parent="UI/ControlPanel/VBox/MapWidthRow" unique_id=852874144]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 11
+text = "80"
+horizontal_alignment = 2
+
+[node name="MapWidthSlider" type="HSlider" parent="UI/ControlPanel/VBox/MapWidthRow" unique_id=1898631471]
+layout_mode = 2
+min_value = 30.0
+max_value = 200.0
+step = 2.0
+value = 80.0
+
+[node name="MapHeightRow" type="VBoxContainer" parent="UI/ControlPanel/VBox" unique_id=1507291592]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MapHeightHeader" type="HBoxContainer" parent="UI/ControlPanel/VBox/MapHeightRow" unique_id=856941283]
+layout_mode = 2
+
+[node name="MapHeightLabel" type="Label" parent="UI/ControlPanel/VBox/MapHeightRow/MapHeightHeader" unique_id=1494426269]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "Altura do Mapa"
+
+[node name="MapHeightValue" type="Label" parent="UI/ControlPanel/VBox/MapHeightRow" unique_id=1548005932]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 11
+text = "50"
+horizontal_alignment = 2
+
+[node name="MapHeightSlider" type="HSlider" parent="UI/ControlPanel/VBox/MapHeightRow" unique_id=346362994]
+layout_mode = 2
+min_value = 25.0
+max_value = 150.0
+step = 2.0
+value = 51.0
+
+[node name="MaxDepthRow" type="VBoxContainer" parent="UI/ControlPanel/VBox" unique_id=2039824580]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MaxDepthHeader" type="HBoxContainer" parent="UI/ControlPanel/VBox/MaxDepthRow" unique_id=1916877601]
+layout_mode = 2
+
+[node name="MaxDepthLabel" type="Label" parent="UI/ControlPanel/VBox/MaxDepthRow/MaxDepthHeader" unique_id=1396742455]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "Profundidade BSP"
+
+[node name="MaxDepthValue" type="Label" parent="UI/ControlPanel/VBox/MaxDepthRow" unique_id=2021087205]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 11
+text = "5"
+horizontal_alignment = 2
+
+[node name="MaxDepthSlider" type="HSlider" parent="UI/ControlPanel/VBox/MaxDepthRow" unique_id=362850008]
+layout_mode = 2
+min_value = 2.0
+max_value = 9.0
+value = 5.0
+
+[node name="LoopProbRow" type="VBoxContainer" parent="UI/ControlPanel/VBox" unique_id=54727930]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="LoopProbHeader" type="HBoxContainer" parent="UI/ControlPanel/VBox/LoopProbRow" unique_id=1853415362]
+layout_mode = 2
+
+[node name="LoopProbLabel" type="Label" parent="UI/ControlPanel/VBox/LoopProbRow/LoopProbHeader" unique_id=141832559]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "Prob. de Loops"
+
+[node name="LoopProbValue" type="Label" parent="UI/ControlPanel/VBox/LoopProbRow" unique_id=1182129386]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 11
+text = "0.15"
+horizontal_alignment = 2
+
+[node name="LoopProbSlider" type="HSlider" parent="UI/ControlPanel/VBox/LoopProbRow" unique_id=532734616]
+layout_mode = 2
+max_value = 0.6
+step = 0.01
+value = 0.15
+
+[node name="HSep2" type="HSeparator" parent="UI/ControlPanel/VBox" unique_id=104340896]
+layout_mode = 2
+
+[node name="DebugToggle" type="CheckBox" parent="UI/ControlPanel/VBox" unique_id=449411728]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 12
+button_pressed = true
+text = "Mostrar grafo"
+
+[node name="BSPToggle" type="CheckBox" parent="UI/ControlPanel/VBox" unique_id=1330748060]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Mostrar partições BSP"
+
+[node name="TemplateLabelToggle" type="CheckBox" parent="UI/ControlPanel/VBox" unique_id=1265327927]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Mostrar ID do template"
+
+[node name="AnimSpeedRow" type="VBoxContainer" parent="UI/ControlPanel/VBox" unique_id=1647196949]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="AnimSpeedHeader" type="HBoxContainer" parent="UI/ControlPanel/VBox/AnimSpeedRow" unique_id=279725216]
+layout_mode = 2
+
+[node name="AnimSpeedLabel" type="Label" parent="UI/ControlPanel/VBox/AnimSpeedRow/AnimSpeedHeader" unique_id=71160688]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.82, 0.9, 1)
+theme_override_font_sizes/font_size = 11
+text = "Delay entre fases"
+
+[node name="AnimSpeedValue" type="Label" parent="UI/ControlPanel/VBox/AnimSpeedRow" unique_id=507285382]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 11
+text = "0.50 s"
+horizontal_alignment = 2
+
+[node name="AnimSpeedSlider" type="HSlider" parent="UI/ControlPanel/VBox/AnimSpeedRow" unique_id=928428918]
+layout_mode = 2
+min_value = 0.1
+max_value = 2.0
+step = 0.05
+value = 0.5
+
+[node name="HSep3" type="HSeparator" parent="UI/ControlPanel/VBox" unique_id=364650877]
+layout_mode = 2
+
+[node name="GenerateButton" type="Button" parent="UI/ControlPanel/VBox" unique_id=1287432467]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+text = "GERAR DUNGEON
+(Espaço)"
+
+[node name="RecenterButton" type="Button" parent="UI/ControlPanel/VBox" unique_id=1480937784]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_sec_hover")
+text = "Recentralizar mapa"
+
+[node name="HintLabel" type="Label" parent="UI/ControlPanel/VBox" unique_id=642429533]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 15
+text = "Espaço: regenerar
+F1: alterna grafo
+Scroll: zoom
+Direito / meio: arrastar"
+autowrap_mode = 3
+
+[node name="MetricsPanel" type="Panel" parent="UI" unique_id=1816928820]
+custom_minimum_size = Vector2(270, 0)
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -278.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_metrics")
+
+[node name="VBox" type="VBoxContainer" parent="UI/MetricsPanel" unique_id=1850904037]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+theme_override_constants/separation = 6
+
+[node name="CopySeedButton" type="Button" parent="UI/MetricsPanel/VBox" unique_id=1204852190]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 1, 0.9, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_copy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_copy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_copy")
+text = "📋  Copiar seed atual"
+
+[node name="ExportButton" type="Button" parent="UI/MetricsPanel/VBox" unique_id=37695894]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_sec_hover")
+text = "💾  Exportar dungeon…"
+
+[node name="BatchExportButton" type="Button" parent="UI/MetricsPanel/VBox" unique_id=233823494]
+visible = false
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_sec_hover")
+text = "📦  Exportar lote para análise…"
+
+[node name="BatchProgressBar" type="ProgressBar" parent="UI/MetricsPanel/VBox" unique_id=493083905]
+visible = false
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="OpenViewerButton" type="Button" parent="UI/MetricsPanel/VBox" unique_id=686020980]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_sec")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_sec_hover")
+text = "📂  Abrir visualizador de JSON…"
+
+[node name="Metrics" type="RichTextLabel" parent="UI/MetricsPanel/VBox" unique_id=112307058]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+theme_override_font_sizes/italics_font_size = 14
+theme_override_font_sizes/mono_font_size = 14
+bbcode_enabled = true
+text = "Aguardando geração..."
+
+[node name="ExportDialog" type="FileDialog" parent="UI" unique_id=951013253]
+title = "Exportar dungeon"
+initial_position = 2
+size = Vector2i(700, 500)
+ok_button_text = "Exportar"
+access = 2
+filters = PackedStringArray("*.json ; Dungeon JSON", "*.tres ; Godot Resource")
+use_native_dialog = true
+
+[node name="BatchExportDialog" type="FileDialog" parent="UI" unique_id=1804799810]
+title = "Open a Directory"
+initial_position = 2
+size = Vector2i(700, 500)
+ok_button_text = "Exportar lote"
+file_mode = 2
+access = 2
+use_native_dialog = true
